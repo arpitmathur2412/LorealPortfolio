@@ -36,7 +36,7 @@ const certifications = [
       "Neural networks & algorithms",
       "AI system applications"
     ],
-    progress: 75
+    progress: 100
   }
 ];
 
