@@ -41,6 +41,43 @@ const certifications = [
 ];
 
 function CertificationCard({ cert, index }: { cert: typeof certifications[0]; index: number }) {
+  // Get explicit class names to avoid dynamic class generation issues
+  const getIconBgClass = (color: string) => {
+    switch (color) {
+      case 'luxury': return 'bg-luxury';
+      case 'accent': return 'bg-accent';
+      case 'purple-500': return 'bg-purple-500';
+      default: return 'bg-luxury';
+    }
+  };
+
+  const getProgressBgClass = (color: string) => {
+    switch (color) {
+      case 'luxury': return 'bg-luxury';
+      case 'accent': return 'bg-accent';
+      case 'purple-500': return 'bg-purple-500';
+      default: return 'bg-luxury';
+    }
+  };
+
+  const getTextClass = (color: string) => {
+    switch (color) {
+      case 'luxury': return 'text-luxury';
+      case 'accent': return 'text-accent';
+      case 'purple-500': return 'text-purple-400';
+      default: return 'text-luxury';
+    }
+  };
+
+  const getBorderHoverClass = (color: string) => {
+    switch (color) {
+      case 'luxury': return 'hover:border-luxury';
+      case 'accent': return 'hover:border-accent';
+      case 'purple-500': return 'hover:border-purple-500';
+      default: return 'hover:border-luxury';
+    }
+  };
+
   return (
     <motion.div 
       className="reveal-animation"
@@ -50,12 +87,12 @@ function CertificationCard({ cert, index }: { cert: typeof certifications[0]; in
       viewport={{ once: true }}
       whileHover={{ scale: 1.05 }}
     >
-      <div className={`bg-background rounded-2xl p-8 border border-border hover:border-${cert.color === 'luxury' ? 'luxury' : cert.color === 'accent' ? 'accent' : 'purple-500'} transition-all duration-300 h-full flex flex-col`} data-testid={`certification-card-${index}`}>
+      <div className={`bg-background rounded-2xl p-8 border border-border ${getBorderHoverClass(cert.color)} transition-all duration-300 h-full flex flex-col`} data-testid={`certification-card-${index}`}>
         <div className="text-center mb-6">
-          <div className={`w-20 h-20 bg-${cert.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
+          <div className={`w-20 h-20 ${getIconBgClass(cert.color)} rounded-full flex items-center justify-center mx-auto mb-4`}>
             <cert.icon className="text-white text-3xl" />
           </div>
-          <h3 className={`text-xl font-serif font-bold ${cert.color === 'luxury' ? 'text-luxury' : cert.color === 'accent' ? 'text-accent' : 'text-purple-400'}`} data-testid={`cert-title-${index}`}>
+          <h3 className={`text-xl font-serif font-bold ${getTextClass(cert.color)}`} data-testid={`cert-title-${index}`}>
             {cert.title}
           </h3>
           <p className="text-secondary-foreground" data-testid={`cert-year-${index}`}>
@@ -72,14 +109,14 @@ function CertificationCard({ cert, index }: { cert: typeof certifications[0]; in
         <div className="mt-auto">
           <div className="w-full bg-secondary rounded-full h-2">
             <motion.div 
-              className={`bg-${cert.color} h-2 rounded-full`}
+              className={`${getProgressBgClass(cert.color)} h-2 rounded-full`}
               initial={{ width: 0 }}
               whileInView={{ width: `${cert.progress}%` }}
               transition={{ duration: 1.5, ease: "easeOut" }}
               viewport={{ once: true }}
             />
           </div>
-          <p className={`text-center ${cert.color === 'luxury' ? 'text-luxury' : cert.color === 'accent' ? 'text-accent' : 'text-purple-400'} text-sm mt-2`} data-testid={`cert-status-${index}`}>
+          <p className={`text-center ${getTextClass(cert.color)} text-sm mt-2`} data-testid={`cert-status-${index}`}>
             {cert.progress === 100 ? 'Completed' : 'In Progress'}
           </p>
         </div>
