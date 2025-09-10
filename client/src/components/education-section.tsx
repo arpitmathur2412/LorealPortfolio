@@ -37,7 +37,7 @@ export default function EducationSection() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 reveal-animation">
           <h2 className="text-4xl md:text-5xl font-serif font-bold gradient-text mb-6" data-testid="education-title">
-            Academic Excellence
+            Academics
           </h2>
           <p className="text-xl text-secondary-foreground max-w-3xl mx-auto" data-testid="education-subtitle">
             Distinguished academic record with research publications and top rankings
@@ -45,11 +45,11 @@ export default function EducationSection() {
         </div>
         
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          <div className="flex justify-center mb-12">
             {educationData.map((edu, index) => (
               <motion.div 
                 key={index}
-                className="reveal-animation"
+                className="reveal-animation max-w-md"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.2 }}

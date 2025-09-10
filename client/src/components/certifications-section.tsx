@@ -36,7 +36,7 @@ const certifications = [
       "Neural networks & algorithms",
       "AI system applications"
     ],
-    progress: 100
+    progress: 75
   }
 ];
 
@@ -80,7 +80,7 @@ function CertificationCard({ cert, index }: { cert: typeof certifications[0]; in
             />
           </div>
           <p className={`text-center ${cert.color === 'luxury' ? 'text-luxury' : cert.color === 'accent' ? 'text-accent' : 'text-purple-400'} text-sm mt-2`} data-testid={`cert-status-${index}`}>
-            Completed
+            {cert.progress === 100 ? 'Completed' : 'In Progress'}
           </p>
         </div>
       </div>

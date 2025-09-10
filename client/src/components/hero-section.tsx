@@ -83,17 +83,9 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
           >
-            <a
-              href="/attached_assets/akshit_mathur_resume.pdf"
-              download="Akshit_Mathur_Resume.pdf"
-              className="bg-luxury text-luxury-foreground px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 inline-block"
-              data-testid="button-download-resume"
-            >
-              Download Resume
-            </a>
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="border border-luxury text-luxury px-8 py-3 rounded-full font-semibold hover:bg-luxury hover:text-luxury-foreground transition-all duration-300"
+              className="bg-luxury text-luxury-foreground px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300"
               data-testid="button-contact"
             >
               Get In Touch
