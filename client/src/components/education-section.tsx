@@ -11,16 +11,6 @@ const educationData = [
     color: "luxury",
     achievement: "🏆 UG Rank 6 out of 110 students",
     description: "Merit holder in Electrical Engineering cohort"
-  },
-  {
-    degree: "XII CBSE",
-    institution: "Delhi Public School, Ahmedabad",
-    grade: "79.20%",
-    year: "2018",
-    icon: School,
-    color: "accent",
-    achievement: "",
-    description: ""
   }
 ];
 
