@@ -50,7 +50,7 @@ function CertificationCard({ cert, index }: { cert: typeof certifications[0]; in
       viewport={{ once: true }}
       whileHover={{ scale: 1.05 }}
     >
-      <div className={`bg-background rounded-2xl p-8 border border-border hover:border-${cert.color === 'luxury' ? 'luxury' : cert.color === 'accent' ? 'accent' : 'purple-500'} transition-all duration-300`} data-testid={`certification-card-${index}`}>
+      <div className={`bg-background rounded-2xl p-8 border border-border hover:border-${cert.color === 'luxury' ? 'luxury' : cert.color === 'accent' ? 'accent' : 'purple-500'} transition-all duration-300 h-full flex flex-col`} data-testid={`certification-card-${index}`}>
         <div className="text-center mb-6">
           <div className={`w-20 h-20 bg-${cert.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
             <cert.icon className="text-white text-3xl" />
@@ -62,14 +62,14 @@ function CertificationCard({ cert, index }: { cert: typeof certifications[0]; in
             {cert.year}
           </p>
         </div>
-        <ul className="space-y-2 text-sm text-secondary-foreground mb-6">
+        <ul className="space-y-2 text-sm text-secondary-foreground mb-6 flex-grow">
           {cert.skills.map((skill, skillIndex) => (
             <li key={skillIndex} data-testid={`cert-skill-${index}-${skillIndex}`}>
               • {skill}
             </li>
           ))}
         </ul>
-        <div className="mt-6">
+        <div className="mt-auto">
           <div className="w-full bg-secondary rounded-full h-2">
             <motion.div 
               className={`bg-${cert.color} h-2 rounded-full`}
