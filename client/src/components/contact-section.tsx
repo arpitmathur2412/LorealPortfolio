@@ -1,11 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Mail, Phone, IdCard, GraduationCap, Book, Plane } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
 
 const contactInfo = [
   {
@@ -50,44 +44,6 @@ const interests = [
 ];
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "L'Oréal Opportunity Discussion",
-    message: "I'm interested in discussing opportunities at L'Oréal..."
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for your interest. I'll get back to you soon.",
-    });
-
-    setFormData({
-      name: "",
-      email: "",
-      subject: "L'Oréal Opportunity Discussion",
-      message: "I'm interested in discussing opportunities at L'Oréal..."
-    });
-
-    setIsSubmitting(false);
-  };
-
   return (
     <section id="contact" className="py-20 bg-background">
       <div className="container mx-auto px-6">
@@ -96,7 +52,7 @@ export default function ContactSection() {
             Let's Connect
           </h2>
           <p className="text-xl text-secondary-foreground max-w-3xl mx-auto" data-testid="contact-subtitle">
-            Ready to bring technical excellence and innovative thinking to L'Oréal's dynamic team
+            Ready to bring technical excellence and innovative thinking to your dynamic team
           </p>
         </div>
         
@@ -133,29 +89,6 @@ export default function ContactSection() {
                   </motion.div>
                 ))}
               </div>
-              
-              <div className="mt-12">
-                <h4 className="text-lg font-serif font-bold text-luxury mb-4" data-testid="interests-title">
-                  Personal Interests
-                </h4>
-                <div className="grid grid-cols-2 gap-4">
-                  {interests.map((interest, index) => (
-                    <motion.div 
-                      key={index}
-                      className="bg-secondary p-4 rounded-lg"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                      data-testid={interest.testId}
-                    >
-                      <interest.icon className="text-luxury mb-2" size={20} />
-                      <p className="text-sm font-semibold">{interest.title}</p>
-                      <p className="text-xs text-secondary-foreground">{interest.description}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
             </motion.div>
             
             <motion.div 
@@ -165,82 +98,39 @@ export default function ContactSection() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <div className="bg-secondary rounded-2xl p-8 border border-border">
-                <h3 className="text-2xl font-serif font-bold text-luxury mb-6" data-testid="contact-form-title">
-                  Send a Message
-                </h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <Label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
-                      Your Name
-                    </Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="Enter your name"
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-luxury focus:outline-none transition-colors duration-300"
-                      required
-                      data-testid="input-name"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
-                      Email Address
-                    </Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="your.email@company.com"
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-luxury focus:outline-none transition-colors duration-300"
-                      required
-                      data-testid="input-email"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="subject" className="block text-sm font-semibold text-foreground mb-2">
-                      Subject
-                    </Label>
-                    <Input
-                      id="subject"
-                      name="subject"
-                      type="text"
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-luxury focus:outline-none transition-colors duration-300"
-                      required
-                      data-testid="input-subject"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">
-                      Message
-                    </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      rows={5}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-luxury focus:outline-none transition-colors duration-300 resize-none"
-                      required
-                      data-testid="textarea-message"
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-luxury text-luxury-foreground py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300 disabled:opacity-50"
-                    data-testid="button-submit"
+              <h4 className="text-2xl font-serif font-bold text-luxury mb-8" data-testid="interests-title">
+                Personal Interests
+              </h4>
+              <div className="grid grid-cols-1 gap-6">
+                {interests.map((interest, index) => (
+                  <motion.div 
+                    key={index}
+                    className="bg-secondary p-6 rounded-lg"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                    data-testid={interest.testId}
                   >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </Button>
-                </form>
+                    <div className="flex items-center mb-4">
+                      <interest.icon className="text-luxury mr-4" size={24} />
+                      <h5 className="text-lg font-semibold">{interest.title}</h5>
+                    </div>
+                    <p className="text-secondary-foreground">{interest.description}</p>
+                    {interest.title === "Reading" && (
+                      <p className="text-sm text-secondary-foreground mt-2">
+                        Explored various non-fiction books to build self-awareness, critical thinking and lifelong learning habits. 
+                        Derived practical insights from self-help books, enhancing decision making skills and personal growth.
+                      </p>
+                    )}
+                    {interest.title === "Travelling" && (
+                      <p className="text-sm text-secondary-foreground mt-2">
+                        Engaged in travelling as a hobby to unwind and explore historical sites and architectural marvels. 
+                        Explored diverse regions across India and Europe, gaining cultural awareness and adaptability.
+                      </p>
+                    )}
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           </div>
